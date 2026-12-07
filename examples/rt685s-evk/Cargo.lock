@@ -154,7 +154,7 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 [[package]]
 name = "cfu-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
@@ -414,7 +414,7 @@ dependencies = [
 [[package]]
 name = "embassy-imxrt"
 version = "0.1.0"
-source = "git+https://github.com/jerrysxie/embassy-imxrt?rev=c6a9af31a97939ccedb1f91bfb5516a26a61e368#c6a9af31a97939ccedb1f91bfb5516a26a61e368"
+source = "git+https://github.com/OpenDevicePartnership/embassy-imxrt#1cb2d1ae4378b5e1bb0d7c99fed8421f3a353c8a"
 dependencies = [
  "cfg-if",
  "cortex-m",
@@ -628,7 +628,7 @@ dependencies = [
 [[package]]
 name = "embedded-services"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "cortex-m",
@@ -664,12 +664,13 @@ dependencies = [
 [[package]]
 name = "embedded-usb-pd"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#9386d2a8f8739ff04a722baa02a34381964e0cb0"
+source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#86ac9b61f869e70590ddbf95073aaba4d37cd20c"
 dependencies = [
  "bitfield 0.19.4",
  "bytemuck",
  "defmt 0.3.100",
  "embedded-hal-async",
+ "heapless",
  "pack1",
 ]
 
@@ -785,7 +786,7 @@ dependencies = [
 [[package]]
 name = "fw-update-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embedded-services",
@@ -925,7 +926,7 @@ dependencies = [
 [[package]]
 name = "mctp-rs"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bit-register 0.1.0 (git+https://github.com/OpenDevicePartnership/odp-utilities)",
  "defmt 0.3.100",
@@ -1092,7 +1093,7 @@ checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
 [[package]]
 name = "power-policy-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-sync",
@@ -1103,7 +1104,7 @@ dependencies = [
 [[package]]
 name = "power-policy-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
@@ -1324,7 +1325,7 @@ dependencies = [
 [[package]]
 name = "tcpm-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
@@ -1337,7 +1338,7 @@ dependencies = [
 [[package]]
 name = "tcpm-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#4051b1dc1a898aaaf9fd2e0fcab7df09c11bb516"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
