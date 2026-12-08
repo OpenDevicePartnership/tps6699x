@@ -18,8 +18,8 @@ embedded-usb-pd = { git = "https://github.com/OpenDevicePartnership/embedded-usb
 device-driver = { version = "2.1", default-features = false }
 defmt = { version = "0.3.0", optional = true }
 log = { version = "0.4.14", optional = true }
-embassy-sync = { version = "0.8.0", optional = true }
-embassy-time = { version = "0.5.0", optional = true }
+embassy-sync = { version = "0.9.0", optional = true }
+embassy-time = { version = "0.5.2", optional = true }
 bytemuck = { version = "1.25.0", features = [
     "derive",
     "must_cast",
@@ -67,7 +67,7 @@ odp-tcpm-service = ["odp-embedded-services", "dep:tcpm-service"]
 [dev-dependencies]
 critical-section = { version = "1.1", features = ["std"] }
 embedded-hal-mock = { version = "0.11.1", features = ["embedded-hal-async"] }
-embassy-time = { version = "0.5.0", features = ["std", "generic-queue-8"] }
+embassy-time = { version = "0.5.2", features = ["std", "generic-queue-8"] }
 tokio = { version = "1.42.0", features = ["rt", "macros", "time"] }
 static_cell = "2.1.0"
 
@@ -84,3 +84,11 @@ todo = "deny"
 unimplemented = "deny"
 unreachable = "deny"
 unwrap_used = "deny"
+
+[patch."https://github.com/OpenDevicePartnership/embedded-services"]
+# TODO: drop once OpenDevicePartnership/embedded-services#1003 is merged.
+embedded-services = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+tcpm-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+fw-update-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+tcpm-service = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+power-policy-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
