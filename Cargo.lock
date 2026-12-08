@@ -115,12 +115,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
-name = "cfg-if"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-
-[[package]]
 name = "cortex-m"
 version = "0.7.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -218,8 +212,9 @@ checksum = "dc2d050bdc5c21e0862a89256ed8029ae6c290a93aecefc73084b3002cdebb01"
 
 [[package]]
 name = "embassy-sync"
-version = "0.8.0"
-source = "git+https://github.com/embassy-rs/embassy?rev=3a8eedfa2dd9def1317ea658e9fa14484b133bac#3a8eedfa2dd9def1317ea658e9fa14484b133bac"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23c06913a13bb2873162c05f7177f2f59c4835808a829c7c7315588463ae1c53"
 dependencies = [
  "critical-section",
  "defmt 1.1.1",
@@ -232,11 +227,10 @@ dependencies = [
 
 [[package]]
 name = "embassy-time"
-version = "0.5.1"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "592b0c143ec626e821d4d90da51a2bd91d559d6c442b7c74a47d368c9e23d97a"
+checksum = "1652ffc1adabf45158c1d03766cce56726ec9b39c869c06df4d4f46cf7192595"
 dependencies = [
- "cfg-if",
  "critical-section",
  "defmt 1.1.1",
  "document-features",
@@ -250,9 +244,9 @@ dependencies = [
 
 [[package]]
 name = "embassy-time-driver"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ee71af1b3a0deaa53eaf2d39252f83504c853646e472400b763060389b9fcc9"
+checksum = "8e63151c2a3f1f2a4e632de8e96430681b4cac6c4ed45dfcc47a2329a8829916"
 dependencies = [
  "document-features",
 ]
@@ -384,7 +378,7 @@ dependencies = [
 [[package]]
 name = "embedded-services"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "bitfield 0.17.0",
  "cortex-m",
@@ -452,7 +446,7 @@ checksum = "c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893"
 [[package]]
 name = "fw-update-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "defmt 0.3.100",
  "embedded-services",
@@ -517,7 +511,7 @@ checksum = "34080505efa8e45a4b816c349525ebe327ceaa8559756f0356cba97ef3bf7432"
 [[package]]
 name = "mctp-rs"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "bit-register 0.1.0 (git+https://github.com/OpenDevicePartnership/odp-utilities)",
  "defmt 0.3.100",
@@ -662,7 +656,7 @@ checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
 [[package]]
 name = "power-policy-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "defmt 0.3.100",
  "embassy-sync",
@@ -815,7 +809,7 @@ dependencies = [
 [[package]]
 name = "tcpm-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
@@ -828,7 +822,7 @@ dependencies = [
 [[package]]
 name = "tcpm-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services#82faef4c58bf6cc23aa16683ce73a3818c55df87"
+source = "git+https://github.com/kurtjd/embedded-services?rev=c46b3ea390333e7bb5ed7db2cc215cb01f0964d6#c46b3ea390333e7bb5ed7db2cc215cb01f0964d6"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",

@@ -22,7 +22,7 @@ panic-probe = { version = "0.3.1", features = ["print-defmt"] }
 
 embedded-hal-async = "1.0.0"
 embedded-io-async = "0.6.1"
-embassy-sync = { version = "0.8.0", features = ["defmt"] }
+embassy-sync = { version = "0.9.0", features = ["defmt"] }
 embassy-executor = { version = "0.10.0", features = [
     "platform-cortex-m",
     "executor-thread",
@@ -30,7 +30,7 @@ embassy-executor = { version = "0.10.0", features = [
     "defmt",
 ] }
 embassy-futures = "0.1.2"
-embassy-time = { version = "0.5.0", features = [
+embassy-time = { version = "0.5.2", features = [
     "defmt",
     "defmt-timestamp-uptime",
 ] }
@@ -104,6 +104,21 @@ path = "src/bin/odp/tcpm-cfu.rs"
 required-features = ["odp"]
 
 [patch.crates-io]
-# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
-embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
+# TODO: drop once embassy-embedded-hal releases embassy-sync 0.9 support.
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy", rev = "7e7d56f53c7f37686adde3f5863eb7c87b0393fc" }
 
+[patch."https://github.com/embassy-rs/embassy"]
+# Keep the Git HAL's path dependencies on official crates.io releases.
+embassy-sync = "0.9.0"
+embassy-time = "0.5.2"
+embassy-futures = "0.1.2"
+
+[patch."https://github.com/OpenDevicePartnership/embedded-services"]
+# TODO: drop once OpenDevicePartnership/embedded-services#1003 is merged.
+embedded-services = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+tcpm-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+fw-update-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+tcpm-service = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+power-policy-interface = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+power-policy-service = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
+cfu-service = { git = "https://github.com/kurtjd/embedded-services", rev = "c46b3ea390333e7bb5ed7db2cc215cb01f0964d6" }
