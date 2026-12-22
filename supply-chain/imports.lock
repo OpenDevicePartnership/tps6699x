@@ -66,6 +66,26 @@ version = "0.8.0"
 notes = "no_std async sync primitives. Substantial unsafe for UnsafeCell-based interiors and Send/Sync impls -- all reviewed and sound, guarded by RawMutex/critical_section. Build script only reads TARGET env var. No proc macros, no powerful imports. Assisted-by: copilot-cli:claude-opus-4.6"
 aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
 
+[[audits.OpenDevicePartnership.audits.embassy-sync]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.8.0 -> 0.9.0"
+notes = "Reviewed all new/changed unsafe. Blocking Mutex now non-reentrant: raw mutexes detect reentry (panic/None) and unlock on drop, so lock() handing out &mut T is sound; CriticalSectionRawMutex releases its restore state exactly once, LIFO. Lock-free AtomicWaker is a faithful port of futures' state machine; cell access serialized by REGISTERING/WAKING bits, sound under reentrant wakers and preemption. New RpcService type-erases F/R into an 8-aligned inline slot with compile-time size/align checks and Send+'static bounds; ack/done handshake keeps one owner per phase across cancellation and panic recovery (minor caveat: a panicking executor waker during ack signal under caught unwinding could double-ack; outside reasonable use). SendDyn* pubsub Send/Sync only constructible with Send+Sync mutex. zerocopy_channel slots borrow their endpoint mutably, and unsound Sender::clear was removed. OnceLock gains Acquire/Release fix; multi_waker drops unsafe. Build script unchanged, no proc macros, no_std, no powerful imports. New dep mutex-traits already audited; portable-atomic optional. 111 lib tests pass, also under Miri. Assisted-by: GitHub Copilot:claude-opus-5.5 cargo-vet"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.OpenDevicePartnership.audits.embassy-time]]
+who = "Billy Price <williamp@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.5.0 -> 0.5.1"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.OpenDevicePartnership.audits.embassy-time]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.5.1 -> 0.5.2"
+notes = "Reviewed delta 0.5.1 -> 0.5.2. Unsafe: TimeoutFuture pin projection unchanged and sound; wasm unsafe impl Send for Inner unchanged (single-threaded wasm); std driver now uses LazyLock/Mutex with no unsafe. New optional cmsdk driver: register access via derive-mmio (constructors are unsafe, so the caller is responsible); unsafe impl Send for AlarmState (Cell<u64>) is redundant but sound; on_interrupt_* entry points are marked unsafe but contain no unsafe operations. Discretion recorded: (1) safe driver_cmsdk::init_cortex_m (cmsdk+cortex-m features) calls NVIC::unmask on caller-chosen IRQs before init; misuse could break mask-based critical sections (e.g. RTIC on ARMv6-M), and an early IRQ only panics; not reachable from untrusted input. (2) cmsdk now() can go backwards by 2^32 timer cycles while the overflow IRQ is pending/masked; correctness/panic issue, no unsafe depends on monotonicity. (3) Timer::try_after_{secs,millis,micros,nanos} use the pre-existing unchecked Duration::from_* conversions, so huge inputs panic in debug or wrap in release before checked_add; correctness only. Optional cmsdk/wasm/std drivers not used by this project. Tests: lib tests pass; delta tests under Miri pass; overflow and cmsdk rollover reproduced. Assisted-by: GitHub Copilot:gpt-6.1-sol cargo-vet. Assisted-by: GitHub Copilot:claude-opus-5.5 cargo-vet"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
+
 [[audits.OpenDevicePartnership.audits.embassy-time-driver]]
 who = "Jerry Xie <jerryxie@microsoft.com>"
 criteria = "safe-to-deploy"
@@ -73,10 +93,29 @@ version = "0.2.1"
 notes = "no_std driver trait for embassy-time. Minimal unsafe for extern Rust FFI calls (sound via links key). Empty build.rs. Assisted-by: copilot-cli:claude-opus-4.6"
 aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
 
+[[audits.OpenDevicePartnership.audits.embassy-time-driver]]
+who = "Billy Price <williamp@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.1 -> 0.2.2"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.OpenDevicePartnership.audits.embassy-time-driver]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.2 -> 0.2.3"
+notes = "Delta adds five feature-gated u64 tick rates and matching manifest and release-time generator entries. No new or changed unsafe; Driver ABI and runtime logic unchanged. Empty build.rs unchanged, no proc macros or dependency additions. The existing generator only rewrites the declared tick tables/manifests and runs rustfmt when explicitly invoked; it is not run during builds. All five new tick-rate features compile. Assisted-by: GitHub Copilot:gpt-6.1-sol cargo-vet"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
+
 [[audits.OpenDevicePartnership.audits.embassy-time-queue-utils]]
 who = "Felipe Balbi <febalbi@microsoft.com>"
 criteria = "safe-to-deploy"
 version = "0.3.0"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.OpenDevicePartnership.audits.embassy-time-queue-utils]]
+who = "Felipe Balbi <febalbi@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.3.0 -> 0.3.2"
 aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embassy-imxrt/refs/heads/main/supply-chain/audits.toml"
 
 [[audits.OpenDevicePartnership.audits.embedded-hal]]
@@ -151,13 +190,6 @@ aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embed
 [[audits.OpenDevicePartnership.audits.heapless]]
 who = "Jerry Xie <jerryxie@microsoft.com>"
 criteria = "safe-to-deploy"
-version = "0.8.0"
-notes = "no_std fixed-capacity data structures. Extensive unsafe for MaybeUninit buffer management, lock-free queues (Vyukov MPMC, SPSC), and Treiber stack memory pools with ABA prevention. Patterns mirror std or published algorithms. Build script probes for atomic/LLSC support. Assisted-by: copilot-cli:claude-opus-4.6"
-aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
-
-[[audits.OpenDevicePartnership.audits.heapless]]
-who = "Jerry Xie <jerryxie@microsoft.com>"
-criteria = "safe-to-deploy"
 version = "0.9.2"
 notes = "no_std fixed-capacity data structures. Extensive unsafe for MaybeUninit buffers, lock-free queues (Vyukov MPMC, SPSC), Treiber stack pools with ABA prevention (CAS tagged pointers + ARM LLSC). All Send/Sync bounds verified correct. Build script probes for ARM LLSC. Assisted-by: copilot-cli:claude-opus-4.6"
 aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
@@ -167,6 +199,12 @@ who = "Jerry Xie <jerryxie@microsoft.com>"
 criteria = "safe-to-deploy"
 delta = "0.9.2 -> 0.9.3"
 notes = "Delta 0.9.2->0.9.3: Fixes unsoundness in Deque/HistoryBuf/IndexMap::clear when Drop panics (Guard pattern). Adds CString conversions (into_string, into_bytes, from_bytes_truncating_at_nul), Deque::pop_front_if/pop_back_if, const Vec::from_array. New transmute_copy in as_len_type is sound (closed type enum). Pointer-cast cleanups. Assisted-by: copilot-cli:claude-opus-4.6"
+aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
+
+[[audits.OpenDevicePartnership.audits.mutex-traits]]
+who = "Jerry Xie <jerryxie@microsoft.com>"
+criteria = "safe-to-deploy"
+version = "1.0.1"
 aggregated-from = "https://raw.githubusercontent.com/OpenDevicePartnership/embedded-services/refs/heads/main/supply-chain/audits.toml"
 
 [[audits.OpenDevicePartnership.audits.num]]
@@ -305,12 +343,6 @@ criteria = "safe-to-deploy"
 version = "1.5.0"
 notes = "Unsafe review in https://crrev.com/c/5838022"
 aggregated-from = "https://chromium.googlesource.com/chromium/src/+/main/third_party/rust/chromium_crates_io/supply-chain/audits.toml?format=TEXT"
-
-[[audits.google.audits.cfg-if]]
-who = "George Burgess IV <gbiv@google.com>"
-criteria = "safe-to-deploy"
-version = "1.0.0"
-aggregated-from = "https://chromium.googlesource.com/chromiumos/third_party/rust_crates/+/refs/heads/main/cargo-vet/audits.toml?format=TEXT"
 
 [[audits.google.audits.either]]
 who = "Manish Goregaokar <manishearth@google.com>"
