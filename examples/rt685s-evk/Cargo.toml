@@ -2,7 +2,7 @@
 name = "tps6699x-examples-rt685s-evk"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.79"
+rust-version = "1.100"
 
 [dependencies]
 embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt", features = [
@@ -22,7 +22,7 @@ panic-probe = { version = "0.3.1", features = ["print-defmt"] }
 
 embedded-hal-async = "1.0.0"
 embedded-io-async = "0.6.1"
-embassy-sync = { version = "0.8.0", features = ["defmt"] }
+embassy-sync = { version = "0.9.0", features = ["defmt"] }
 embassy-executor = { version = "0.10.0", features = [
     "platform-cortex-m",
     "executor-thread",
@@ -30,7 +30,7 @@ embassy-executor = { version = "0.10.0", features = [
     "defmt",
 ] }
 embassy-futures = "0.1.2"
-embassy-time = { version = "0.5.0", features = [
+embassy-time = { version = "0.5.2", features = [
     "defmt",
     "defmt-timestamp-uptime",
 ] }
@@ -51,3 +51,13 @@ name = "fw_update"
 
 [[bin]]
 name = "plug_status"
+
+[patch.crates-io]
+# TODO: Drop both patches once embassy-embedded-hal releases embassy-sync 0.9 support.
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy", rev = "cc6ca368231df700997ba2d60bf0878595fb09d2" }
+
+[patch."https://github.com/embassy-rs/embassy"]
+# Keep the Git HAL's path dependencies on official crates.io releases.
+embassy-sync = "0.9.0"
+embassy-time = "0.5.2"
+embassy-futures = "0.1.2"
